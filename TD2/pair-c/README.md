@@ -24,7 +24,7 @@ Work completed:
 
 Adapted the professor's original atelier-routage.py simulator using the Pair C routing policy.
 Replaced the fictional resources with GPT-20B, GPT-120B, and Qwen.
-Integrated TD1 accuracy results for all eight question families: F1, F2, F2b, F3, F1+F3, F1+F2, F2+F3, and F1+F2+F3.
+Integrated TD1 accuracy results for all eight question families: F1, F2, F2b, F3, F1+F2, F1+F2b, F2+F3, and F1+F2+F3 (following the `type` field of `questions-td1.json`).
 Modified the choose() function to select eligible models based on accuracy, availability, and request constraints.
 Implemented fallback, quota waiting, and abstention logic.
 Added verification requirements for internal, customer-facing, and payout requests.
