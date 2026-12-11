@@ -56,18 +56,59 @@ This example is not a result of our own experiment.
 
 ## 5. Experimental results
 
-Pending the configuration table from Pair A and the
-outcomes and business assumptions from Pair B.
+## 5. Experimental results – Tipping point
 
-The final analysis will include:
+### 5.1 Selected configurations
 
-- The two selected configurations.
-- Their API-equivalent costs per question.
-- Their wrong answers and abstentions.
-- The cost of an error and an abstention.
-- The calculated tipping point.
-- The interpretation below and above the tipping point.
-- The position of our business use case.
+We compare GPT-OSS-20B alone with the TD2 routing rule using the results provided by Pair A in `TD3/configuration-table.csv`.
+
+| Metric | GPT-OSS-20B | TD2 routing |
+|---|---:|---:|
+| Questions | 20 | 20 |
+| Correct answers | 18 | 20 |
+| Wrong answers | 2 | 0 |
+| Abstentions | 0 | 0 |
+| API-equivalent cost per question | $0.00019453 | $0.00024440 |
+
+### 5.2 Calculation
+
+Let E represent the business cost of one wrong answer.
+
+GPT-OSS-20B:
+
+T1 = 0.00019453 + (2/20) × E
+
+TD2 routing:
+
+T2 = 0.00024440
+
+At the tipping point, both configurations have the same total cost:
+
+0.00019453 + 0.1 × E = 0.00024440
+
+E = (0.00024440 − 0.00019453) / 0.1
+
+**Tipping point: E = $0.0004987 per wrong answer.**
+
+### 5.3 Interpretation
+
+- Below the tipping point, GPT-OSS-20B has a lower estimated total cost.
+- At the tipping point, both configurations have the same estimated total cost.
+- Above the tipping point, TD2 routing has a lower estimated total cost.
+
+Routing is slightly more expensive in terms of API-equivalent cost, but it avoids two observed errors in our dataset.
+
+### 5.4 Validation
+
+The tipping point was reproduced using the Python function implemented in `TD3/analysis.py`.
+
+### 5.5 Limitations and business decision
+
+This calculation is preliminary because the routing cost reported by Pair A includes only the first model of the routing rule. Additional verification costs are not included.
+
+Moreover, zero observed errors on 20 questions does not guarantee zero errors in production.
+
+The final business interpretation will use Pair B's selected use case and estimated business cost of an error.
 
 ## 6. Uncertainty
 
