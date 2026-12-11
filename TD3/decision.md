@@ -37,5 +37,5 @@ This recommendation describes our **20 tested questions**. It does not prove tha
 
 - `TD3/configuration-table.csv`: the six configuration rows, outcome counts and API-equivalent costs at the prices of the day.
 - `TD3/pair-b/person1.md`: individual-model outcomes; Pair B's preliminary quorum and routing counts match the configuration table.
-- `TD2/TD2/pair-c/routing-policy.md`: our TD2 question-family routing rule and checks.
-- Lecture 3 transcript, around 10:14–10:16: the illustrative customer-facing error cost and manual-answer cost.
+- `TD2/pair-c/routing-policy.md`: our TD2 question-family routing rule and checks.
+- TD 3 assignment, Step 3, worked example (an abstention costs 2 USD; a figure shown to the customer, 200 USD per error) and Lecture 3, slide 33: the illustrative customer-facing error cost and manual-answer cost.
