@@ -103,12 +103,35 @@ Routing is slightly more expensive in terms of API-equivalent cost, but it avoid
 The tipping point was reproduced using the Python function implemented in `TD3/analysis.py`.
 
 ### 5.5 Limitations and business decision
+### 5.5 Business interpretation
 
-This calculation is preliminary because the routing cost reported by Pair A includes only the first model of the routing rule. Additional verification costs are not included.
+Pair B selected a customer-facing use case in which an AI assistant provides sales-revenue figures to an online shop.
 
-Moreover, zero observed errors on 20 questions does not guarantee zero errors in production.
+The assumed business costs are:
 
-The final business interpretation will use Pair B's selected use case and estimated business cost of an error.
+- Cost of one wrong answer: $200.
+- Cost of one abstention: $2.
+
+Our calculated tipping point is $0.0004987 per wrong answer.
+
+Since $200 is significantly above this threshold, the tipping point analysis supports Pair B's recommendation to use the TD2 routing rule.
+
+Using the observed outcomes, the estimated total costs per question are:
+
+- GPT-OSS-20B: $20.00019453.
+- TD2 routing: $0.00024440.
+
+The estimated saving is $19.99995013 per question under the tested conditions.
+
+However, because the result is customer-facing, routing must include an automatic verification mechanism before displaying the answer. This includes read-only SQL validation, result format validation and verification of age-related date intervals.
+
+If verification fails, the answer must be withheld for independent calculation or manual review.
+
+The cost and effectiveness of these additional checks were not measured. Therefore, the calculated tipping point and savings are conditional on the observed results and recorded API-equivalent costs.
+
+Furthermore, zero observed errors on 20 questions does not guarantee zero errors in production.
+
+Source: `TD3/decision.md` and `TD3/configuration-table.csv`.
 
 ## 6. Uncertainty
 
