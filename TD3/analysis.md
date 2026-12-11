@@ -54,8 +54,6 @@ approximately 2.36 USD.
 
 This example is not a result of our own experiment.
 
-## 5. Experimental results
-
 ## 5. Experimental results – Tipping point
 
 ### 5.1 Selected configurations
@@ -102,7 +100,6 @@ Routing is slightly more expensive in terms of API-equivalent cost, but it avoid
 
 The tipping point was reproduced using the Python function implemented in `TD3/analysis.py`.
 
-### 5.5 Limitations and business decision
 ### 5.5 Business interpretation
 
 Pair B selected a customer-facing use case in which an AI assistant provides sales-revenue figures to an online shop.

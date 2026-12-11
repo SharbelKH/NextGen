@@ -159,3 +159,18 @@ The independently calculated original and modified routing costs agree with Pair
 No additional API calls were made during this verification.
 
 These costs exclude additional customer-facing verification procedures.
+## Independent verification by Maryem Dridi
+
+All three evidence figures were independently reproduced:
+
+| Figure | Reproduced value | Verification method |
+|---|---:|---|
+| Tipping point | $0.0004987/error | Execution of TD3/analysis.py |
+| Routing API cost | $0.0002444025/question | Independent calculation from raw TD1 traces and dated prices |
+| Conservative routing cost | $32.22626950/question | Execution of TD3/pair-c/uncertainty.py |
+
+All three results match the reported figures to the displayed precision. No additional API calls were made.
+
+Independent verification within Pair C: completed.
+
+Cross-pair verification by a member of Pair A or Pair B: pending.
